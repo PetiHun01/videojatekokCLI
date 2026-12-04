@@ -65,9 +65,9 @@ namespace videojatekokCLI
             //10
             foreach (var r in q)
             {
-                var MaxRatedGame = r.Max(g => g.Ertekeles);
+                var MaxRatedGame = r.OrderByDescending(g => g.Ertekeles).First();
                 //r.ToList().ForEach(Console.WriteLine);
-                Console.WriteLine("Műfaj: {0} - Legmagasabb értékeléssel rendelkező játék: ", r.Key, MaxRatedGame);
+                Console.WriteLine("Műfaj: {0} - Legmagasabb értékeléssel rendelkező játék: {1}", r.Key, MaxRatedGame);
             }
         }
 
